@@ -40,12 +40,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     viewport.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
     
+    const navLinks = document.querySelectorAll('#nav a:not([href="#home"])');
     if (el === document.querySelector("main") || el.id === "home") {
-      body.classList.add('hide-tabs');
+      // Sur la page d'accueil, masquer tous les liens sauf home
+      navLinks.forEach(link => link.classList.add('hide-tabs'));
     } else {
-      body.classList.remove('hide-tabs');
+      // Sur les autres pages
+      navLinks.forEach(link => {
+        link.classList.remove('hide-tabs');
+        // Ajouter la classe active-section au lien correspondant à la section actuelle
+        if (link.getAttribute('href') === `#${el.id}`) {
+          link.classList.add('active-section');
+        } else {
+          link.classList.remove('active-section');
+        }
+      });
     }
   }
+  
 
   let currentTarget = home;
   let currentZoom = HOME_ZOOM;

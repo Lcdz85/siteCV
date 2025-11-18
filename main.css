@@ -96,6 +96,20 @@ nav{
     pointer-events: auto;
 }
 
+/* Style pour les liens masqués */
+#nav a.hide-tabs {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Style pour le lien actif */
+#nav a.active-section {
+    color: rgb(78, 119, 125);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
 #cadre a, #nom{
     text-decoration: none;
     font-family: 'Courier New', Courier, monospace;
@@ -189,7 +203,7 @@ main{
         position: absolute;
         top: 50%;
         left: 50%;
-        transform: translate(calc(-50% + 1vh), calc(-50% + 0.5vh));
+        transform: translate(calc(-50%), calc(-50% + 0.5vh));
         text-align: center;
         pointer-events: none;
     }
@@ -204,16 +218,16 @@ main{
     }
     
         #titre-portfolio{
-            transform: translate(-11vw, -10vh) rotate(-4deg);
+            transform: translate(-11vw, -10vh) rotate(4deg);
         }
         #titre-profil{
-            transform: translate(8vw, -10vh) rotate(7deg);
+            transform: translate(8vw, -10vh) rotate(-7deg);
         }
         #titre-competences{
-            transform: translate(6vw, 7vh) rotate(-3deg);
+            transform: translate(6vw, 7vh) rotate(3deg);
         }
         #titre-parcours{
-            transform: translate(-10vw, 8vh) rotate(5deg);
+            transform: translate(-11vw, 7vh) rotate(-5deg);
         } 
 
     .contenuSection1{
@@ -280,9 +294,14 @@ main{
             object-fit: cover;
             break-inside: avoid;
             border-radius: 1px;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
             box-shadow: 
                 0.5px 0.5px 2px rgba(0,0,0,0.3), 
                 inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
+        }
+        .card-img-top:hover {
+            filter: grayscale(0%);
         }
         .card-body {
             padding: 0.5vmin;
@@ -381,12 +400,12 @@ main{
         height: auto;
         width: 100%;
         font-size: 0.6vw;
-        color: #848484a7;
+        color: #020202a7;
         font-family: 'Caveat';
         font-weight: normal;
-        padding: 2vh 2vw;
+        padding: 1.5vh 2vw;
         text-align: left;
-        margin-top: 1vh;
+        margin-top: 0.5vh;
         overflow: hidden;
     }
 /* --- PROFIL --- */
@@ -469,7 +488,9 @@ main{
 /* --- PARCOURS --- */
 
     #parcours .contenuSection1{
-    width: 30%;
+        width: 30%;
+        margin-top: auto;
+        margin-bottom: auto;
     }
     #parcours .contenuSection2{
         width: 70%;
@@ -651,9 +672,3 @@ main{
         background-position: center;
         opacity: 0.8;
     }
-#profil{
-    
-}
-#parcours{
-    
-}
