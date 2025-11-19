@@ -113,7 +113,7 @@ nav{
 #cadre a, #nom{
     text-decoration: none;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 1.3em;
+    font-size: clamp(10px, 2vw, 25px);
     color: white;
     transition: color 0.2s ease;
 }
@@ -170,6 +170,7 @@ main{
         /* border: 2px solid rgb(202, 238, 209); */
         box-sizing: border-box;
     }
+
     #portfolio, #parcours{
         flex-direction: row-reverse;
 
@@ -178,11 +179,12 @@ main{
     h1{
         /* border: 2px solid rgb(232, 232, 232); */
         margin: 0;
-        font-size: 3.5vh;
+        /* font-size: 4vmin */
+        font-size: clamp(4px, 4vw, 30px);
     }
     h2{
         font-family: 'Pencilant';
-        font-size: 2.5vh;
+        font-size: clamp(10px, 1.2vw, 30px);
         color: #00000054;
     }
     h2:hover{
@@ -190,13 +192,16 @@ main{
     }
     h3{
         font-family: 'Marker';
-        font-size: 2vh;
+        font-size: clamp(10px, 1.2vw, 30px);
         color: #000000;
-        padding: 1vh 0;
+        padding: 1vmin 0;
         transition: color 0.2s ease;
     }
     a{
         text-decoration: none;
+    }
+    p{
+        font-size: clamp(10px, 0.8vw, 15px);
     }
 
     #home{
@@ -218,16 +223,16 @@ main{
     }
     
         #titre-portfolio{
-            transform: translate(-11vw, -10vh) rotate(4deg);
+            transform: translate(-10vw, -10vh) rotate(4deg);
         }
         #titre-profil{
             transform: translate(8vw, -10vh) rotate(-7deg);
         }
         #titre-competences{
-            transform: translate(6vw, 7vh) rotate(3deg);
+            transform: translate(5vw, 7vh) rotate(3deg);
         }
         #titre-parcours{
-            transform: translate(-11vw, 7vh) rotate(-5deg);
+            transform: translate(-10vw, 7vh) rotate(-5deg);
         } 
 
     .contenuSection1{
@@ -244,7 +249,7 @@ main{
 
     .contenu1{
         height: 90%;
-        padding: 2em;
+        padding: 3vw;
 
     }
     .contenuSection2{
@@ -264,17 +269,18 @@ main{
         flex-wrap: wrap; 
         justify-content: center;
         align-content: space-evenly;
-        gap: 1.5rem 2rem;
+        gap: 1.5rem 1.5rem;
     }
     .card{
-        height: 45%;
+        max-height: 9vmin;
+        min-height: 60px;
         aspect-ratio: 3 / 4;
         flex: 0 1 auto;
         background-image: url("img/papiers/texture-petit.jpg");
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
-        border-radius: 1px;
+        border-radius: 2px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -289,7 +295,7 @@ main{
         .card-img-top {
             width: 85%;
             margin: auto;
-            margin-top: 0.7vh;
+            margin-top: 0.4vh;
             aspect-ratio: 1 / 1;
             object-fit: cover;
             break-inside: avoid;
@@ -304,10 +310,10 @@ main{
             filter: grayscale(0%);
         }
         .card-body {
-            padding: 0.5vmin;
+            padding: 0.3vmin;
             font-family: 'Courier New', Courier, monospace;
             font-weight: bold;
-            font-size: calc(0.35vh + 0.35vw);
+            font-size: clamp(6px, 0.7vmin, 10px);
             text-align: center;
         }
         #card1 { transform: rotate(3deg) translate(10px, 12px); }
@@ -399,7 +405,6 @@ main{
     .presentation-contenu p {
         height: auto;
         width: 100%;
-        font-size: 0.6vw;
         color: #020202a7;
         font-family: 'Caveat';
         font-weight: normal;
@@ -431,7 +436,12 @@ main{
         padding: 1vh 1vw;
         margin-left: 2vw;
         margin-right: 2vw;
-        font-size: 1.2vh;
+        /* font-size: 1.2vh; */
+        max-height: 30vh;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 0, 0, 0.057) transparent;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
         background-image: url("img/papiers/bande-papier.jpg");
         background-repeat: no-repeat;
         background-size: cover;
@@ -504,14 +514,10 @@ main{
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        /* background-image: url("img/papiers/la-texture-du-papier.jpg");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center; */
-        background: #ffffff; /* Couleur de fond de base, si les dégradés ne couvrent pas tout */
+        background: #ffffff; 
         background-image:
-            linear-gradient(rgba(65, 174, 189, 0.144) .1px, transparent .5px), /* Lignes horizontales */
-            linear-gradient(90deg, rgba(65, 174, 189, 0.144) .1px, transparent .5px); /* Lignes verticales */
+            linear-gradient(rgba(65, 174, 189, 0.144) .1px, transparent .5px),
+            linear-gradient(90deg, rgba(65, 174, 189, 0.144) .1px, transparent .5px); 
         background-size: 0.5em 0.5em; 
                 box-shadow: 
                     0.5px 0.5px 2px rgba(0,0,0,0.3), 
@@ -572,7 +578,6 @@ main{
     .event:nth-child(odd)::before { right: 0 }
     .event:nth-child(even)::before { left: 0 }
 
-    /* Texte (cohérent avec ton thème) */
     .year {
         font-weight: bold;
         color: rgba(78, 119, 125, 0.666);
@@ -593,60 +598,69 @@ main{
     }
 
     .info-event {
-    display: none;
-    background-image: url("img/papiers/texture-moyen.jpg");
-    background-size: cover;
-    background-position: center;
-    padding: 1em;
-    box-shadow: 0.5px 0.5px 2px rgba(0,0,0,0.3), inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1vh;
-    color: #444;
-    opacity: 0;
-    font-size: 0.8vh;
+        display: none;
+        background-image: url("img/papiers/texture-moyen.jpg");
+        background-size: cover;
+        background-position: center;
+        padding: 1em;
+        box-shadow: 0.5px 0.5px 2px rgba(0,0,0,0.3), inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
+        font-family: 'Courier New', Courier, monospace;
+        /* font-size: 1vh; */
+        color: #444;
+        opacity: 0;
+        font-size: 0.8vh;
     }
     .info-event p{
         margin: 1vh 0.5vw;
+        font-size: clamp(5px, 0.8vmin, 10px);
+
     }
 
     .info-event.show {
     opacity: 1;
     }
 
- #competences .contenuSection1{
-        width: 20%;
+    /* --- COMPETENCES --- */
+    #competences .contenuSection1{
+        width: 0%;
     }
     #competences .contenuSection2{
-        width: 80%;
+        width: 100%;
         display: flex;
         flex-direction: row;
-        align-items: center;
-        justify-content: space-around;
+        flex-wrap: wrap;
+        align-items:center;
+        justify-content: center;
+        gap: 25px;
     }
-
-    #contenu1-competences {
-        height: 90%;
+    #competences .contenuSection2>div{
+        width: 20vw;
+        min-width: 250px;
+        max-width: 400px;
     }
 
     #list-lang, #list-outils{
-        width: 12vw;
-        padding: 1em;
-        font-size: 0.6vw;
+        padding: 0 1vw 1vh 1vw;
         color: #848484a7;
         font-family: 'Caveat';
-        font-weight: normal;
         background-image: url("img/papiers/texture-moyen.jpg");
         background-size: cover;
         background-position: center;
         box-shadow: 
-        0.5px 0.5px 2px rgba(0,0,0,0.3), 
-        inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
+            0.5px 0.5px 2px rgba(0,0,0,0.3), 
+            inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
+    }
+    #list-lang, #list-outils h3{
+        margin: 0;
     }
     .skill-container{
+        font-size: clamp(10px, 0.8vw, 15px);
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        padding: 0 0.5vw;
     }
+    
     .skill{
         display: flex;
         flex-direction: row;
@@ -655,8 +669,8 @@ main{
         gap: 1em;
     }
     .carre, .carrePlein{
-        width: 1em;
-        height: 1em;
+        width: 1vmin;
+        height: 1vmin;
     }
     .carre{
         background-image: url("img/carre.png");
