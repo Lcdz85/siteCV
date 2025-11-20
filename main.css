@@ -162,12 +162,13 @@ main{
 }
 
     #portfolio, #competences, #parcours, #profil {
+        opacity:0;
+        pointer-events:none;
         width: 45%;
         height: 45%;
         display: flex;
         flex-direction: row;
         justify-content: center;
-        /* border: 2px solid rgb(202, 238, 209); */
         box-sizing: border-box;
     }
 
@@ -177,9 +178,7 @@ main{
     }
 
     h1{
-        /* border: 2px solid rgb(232, 232, 232); */
         margin: 0;
-        /* font-size: 4vmin */
         font-size: clamp(4px, 4vw, 30px);
     }
     h2{
@@ -201,7 +200,7 @@ main{
         text-decoration: none;
     }
     p{
-        font-size: clamp(10px, 0.8vw, 15px);
+        font-size: clamp(10px, 1.1vmin, 15px);
     }
 
     #home{
@@ -236,7 +235,6 @@ main{
         } 
 
     .contenuSection1{
-        /* border: 2px solid rgb(228, 202, 238); */
         width: 40%;
         display: flex;
         flex-direction: column;
@@ -253,9 +251,9 @@ main{
 
     }
     .contenuSection2{
-        /* border: 2px solid rgb(239, 159, 118); */
         width: 60%;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
     }
@@ -263,7 +261,20 @@ main{
 /* --- PORTFOLIO --- */
 
     /* Contenu 1 de la section */
-
+    @keyframes slideSectionTopLeft {
+        from {
+            opacity: 0;
+            transform: translate(-200px, -200px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(0);
+        }
+    }
+    #portfolio.active{
+        animation: slideSectionTopLeft 2.5s ease forwards;
+        pointer-events:auto;
+    }
     #cartes-projet {
         display: flex;
         flex-wrap: wrap; 
@@ -311,9 +322,7 @@ main{
         }
         .card-body {
             padding: 0.3vmin;
-            font-family: 'Courier New', Courier, monospace;
             font-weight: bold;
-            font-size: clamp(6px, 0.7vmin, 10px);
             text-align: center;
         }
         #card1 { transform: rotate(3deg) translate(10px, 12px); }
@@ -352,6 +361,7 @@ main{
         }
     /* Contenu 2 de la section  */
     #presentation-projet {
+        position: relative;
         height: 100%;
         display: flex;
         justify-content: center;
@@ -361,15 +371,31 @@ main{
     .presentation-contenu {
         display: none;
     }
-        
+    @keyframes slideInLeftTop {
+        from {
+            opacity: 0;
+            transform: translate(-200px, -100px) rotate(-5deg);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
     .presentation-contenu.active {
+        animation: slideInLeftTop 1.5s ease forwards;
         width: 90%;
         height: 90%;
         display: flex;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
         text-align: center;
-        background-image: url("img/papiers/la-texture-du-papier.jpg");
+        gap: 1vh; 
+    }
+    .presentation-contenu h3{
+        padding: 0.5vmin;
+        margin: 0;
+        background-image: url("img/papiers/texture-petit.jpg");
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
@@ -387,6 +413,14 @@ main{
         }
     
     .div-text{
+        max-width: 80%;
+        background-image: url("img/papiers/la-texture-du-papier.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        box-shadow: 
+            0.5px 0.5px 2px rgba(0,0,0,0.3), 
+            inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
         overflow: auto;
         scrollbar-width: thin;
         scrollbar-color: rgba(0, 0, 0, 0.057) transparent;
@@ -408,12 +442,26 @@ main{
         color: #020202a7;
         font-family: 'Caveat';
         font-weight: normal;
-        padding: 1.5vh 2vw;
+        padding: 1vh 2vw;
         text-align: left;
         margin-top: 0.5vh;
         overflow: hidden;
     }
 /* --- PROFIL --- */
+    @keyframes slideSectionTopRight {
+        from {
+            opacity: 0;
+            transform: translate(200px, -200px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(0);
+        }
+    }
+    #profil.active{
+        animation: slideSectionTopRight 2.5s ease forwards;
+        pointer-events: auto;
+    }
 
     #profil .contenuSection1{
         width: 35%;
@@ -473,10 +521,10 @@ main{
   
     @keyframes scaleAnimation {
         from {
-            transform: scale(1); /* Taille normale */
+            transform: scale(1);
         }
         to {
-            transform: scale(1.08); /* Taille agrandie */
+            transform: scale(1.08);
         }
     }
 
@@ -488,7 +536,7 @@ main{
         background-size: contain;
         background-position: center;
         cursor: pointer;
-        animation: scaleAnimation 2s infinite alternate;
+        animation: scaleAnimation 1s infinite alternate;
 
     }
     #cv:hover {
@@ -496,14 +544,41 @@ main{
     }
 
 /* --- PARCOURS --- */
-
+    @keyframes slideSectionBottomLeft {
+        from {
+            opacity: 0;
+            transform: translate(-200px, 200px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(0);
+        }
+    }
+    #parcours.active{
+        animation: slideSectionBottomLeft 2.5s ease forwards;
+        pointer-events: auto;
+    }
+    #parcours{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
     #parcours .contenuSection1{
-        width: 30%;
+        order: 2;
+        flex-basis: 40%; 
+        height: auto;
         margin-top: auto;
         margin-bottom: auto;
     }
     #parcours .contenuSection2{
-        width: 70%;
+        order: 1;
+        flex-basis: 60%; 
+        min-width: 175px;
+    }
+    #parcours .contenuSection1,
+    #parcours .contenuSection2 {
+        flex: 1 1 auto;
+        min-width: 150px;
+        box-sizing: border-box;
     }
     #parcours .timeline {
         position: relative;
@@ -514,6 +589,7 @@ main{
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
+        justify-content: space-evenly;
         background: #ffffff; 
         background-image:
             linear-gradient(rgba(65, 174, 189, 0.144) .1px, transparent .5px),
@@ -540,7 +616,7 @@ main{
     .event {
         position: relative;
         width: 50%;
-        height: 8vh;
+        height: 5vh;
         padding: 1.2vh 2vw;
         box-sizing: border-box;
         display: flex;
@@ -570,7 +646,7 @@ main{
         position: absolute;
         top: 50%;                    /* centré verticalement */
         transform: translateY(-50%);
-        width: 16px;
+        width: 5px;
         height: 1px;
         background: rgba(78, 119, 125, 0.666);
     }
@@ -590,7 +666,8 @@ main{
     .title {
         display: inline-block;
         color: #000000a7;
-        font-size: clamp(8px, 0.60vw, 20px);
+        font-size: clamp(5px, 0.6vw, 10px);
+        
         font-family: 'Caveat';
         text-align: center;
         width: 60%;
@@ -602,30 +679,50 @@ main{
         background-image: url("img/papiers/texture-moyen.jpg");
         background-size: cover;
         background-position: center;
-        padding: 1em;
+        padding: 0.5em;
         box-shadow: 0.5px 0.5px 2px rgba(0,0,0,0.3), inset 0.5px 0.5px 2px rgba(255, 255, 255, 0.581);
-        font-family: 'Courier New', Courier, monospace;
-        /* font-size: 1vh; */
         color: #444;
-        opacity: 0;
-        font-size: 0.8vh;
+        opacity: 0;    
     }
     .info-event p{
-        margin: 1vh 0.5vw;
-        font-size: clamp(5px, 0.8vmin, 10px);
-
+        margin: 0.5vh 0.5vw;
+        font-size: clamp(8px, 0.5vw, 25px);
     }
-
-    .info-event.show {
+    
+    @keyframes slideInLeftBottom {
+        from {
+            opacity: 0;
+            transform: translateY(200px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .info-event.active {
     opacity: 1;
+    animation: slideInLeftBottom 1s ease forwards;
     }
 
     /* --- COMPETENCES --- */
+    @keyframes slideSectionBottomRight {
+        from {
+            opacity: 0;
+            transform: translate(200px, 200px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(0);
+        }
+    }
+    #competences.active{
+        animation: slideSectionBottomRight 2.5s ease forwards;
+    }
     #competences .contenuSection1{
-        width: 0%;
+        width: 0; 
     }
     #competences .contenuSection2{
-        width: 100%;
+        width: 100%; 
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -634,8 +731,8 @@ main{
         gap: 25px;
     }
     #competences .contenuSection2>div{
-        width: 20vw;
-        min-width: 250px;
+        width: 15vw;
+        min-width: 175px;
         max-width: 400px;
     }
 

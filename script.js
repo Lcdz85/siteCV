@@ -42,13 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     
     const navLinks = document.querySelectorAll('#nav a:not([href="#home"])');
     if (el === document.querySelector("main") || el.id === "home") {
-      // Sur la page d'accueil, masquer tous les liens sauf home
       navLinks.forEach(link => link.classList.add('hide-tabs'));
     } else {
-      // Sur les autres pages
       navLinks.forEach(link => {
         link.classList.remove('hide-tabs');
-        // Ajouter la classe active-section au lien correspondant à la section actuelle
         if (link.getAttribute('href') === `#${el.id}`) {
           link.classList.add('active-section');
         } else {
@@ -57,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
-  
 
   let currentTarget = home;
   let currentZoom = HOME_ZOOM;
@@ -88,6 +84,16 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       z = SECTION_ZOOM;
     }
 
+    // Retirer la classe 'active' de toutes les sections
+    document.querySelectorAll('section').forEach(section => {
+      section.classList.remove('active');
+    });
+    
+    // Ajouter la classe 'active' uniquement à la section cible (sauf pour la home)
+    if (target && id !== 'home') {
+      target.classList.add('active');
+    }
+    
     centerOn(targetEl, z);
     currentTarget = targetEl;
     currentZoom = z;
@@ -105,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const cards = document.querySelectorAll(".card");
     const presentations = document.querySelectorAll(".presentation-contenu");
 
-    // Close presentation when clicking outside
+    
     document.addEventListener('click', function(event) {
         let isClickInsideCard = false;
         cards.forEach(card => {
@@ -139,24 +145,59 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  const events = document.querySelectorAll("#parcours .event");
-  const infos = document.querySelectorAll("#parcours .info-event");
+  const events = document.querySelectorAll(".event");
+  const infos = document.querySelectorAll(".info-event");
 
   // Masquer toutes les divs au départ
   infos.forEach(info => info.style.display = "none");
 
-  events.forEach(event => {
-    event.addEventListener("click", () => {
-      // Cacher toutes les divs
-      infos.forEach(info => info.style.display = "none");
+  // Fermer les infos quand on clique ailleurs
+  document.addEventListener('click', function(event) {
+    let isClickInsideEvent = false;
+    events.forEach(eventEl => {
+      if (eventEl.contains(event.target)) {
+        isClickInsideEvent = true;
+      }
+    });
 
-      // Trouver la div ciblée
+    let isClickInsideInfo = false;
+    infos.forEach(info => {
+      if (info.contains(event.target)) {
+        isClickInsideInfo = true;
+      }
+    });
+
+    if (!isClickInsideEvent && !isClickInsideInfo) {
+      infos.forEach(info => {
+        info.style.display = "none";
+        info.classList.remove("active");
+      });
+    }
+  });
+
+  events.forEach((event, index) => {
+    event.addEventListener("click", (e) => {
+      e.stopPropagation();
       const targetId = event.dataset.target;
       const targetDiv = document.getElementById(targetId);
+      
+      // Cacher toutes les autres infos
+      infos.forEach(info => {
+        if (info !== targetDiv) {
+          info.style.display = "none";
+          info.classList.remove("active");
+        }
+      });
 
+      // Afficher ou masquer la div cible
       if (targetDiv) {
-        targetDiv.style.display = "block";
-        targetDiv.classList.add("show");
+        const isVisible = targetDiv.style.display === "block";
+        targetDiv.style.display = isVisible ? "none" : "block";
+        if (!isVisible) {
+          targetDiv.classList.add("active");
+        } else {
+          targetDiv.classList.remove("active");
+        }
       }
     });
   });
