@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   viewport.style.transformOrigin = "0 0";
 
-    // --- Calcule la position d'une section dans le repère du viewport ---
+// --- Calcule la position d'une section dans le repère du viewport ---
   function getOffsetInContainer(el, container) {
     let x = 0, y = 0;
     let node = el;
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-    // --- Centre la caméra sur une section avec un zoom donné ---
+// --- Centre la caméra sur une section ---
   function centerOn(el, z) {
     const { x, y, w, h } = getOffsetInContainer(el, viewport);
     const x0 = x + w / 2;
@@ -66,7 +66,7 @@ window.addEventListener("load", () => {
   });
 });
 
-    // --- Navigation entre les sections ---
+// --- Navigation entre les sections ---
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", e => {
     e.preventDefault();
@@ -84,7 +84,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       z = SECTION_ZOOM;
     }
 
-    // Retirer la classe 'active' de toutes les sections
+    // Retirer la classe 'active' des sections
     document.querySelectorAll('section').forEach(section => {
       section.classList.remove('active');
     });
@@ -101,7 +101,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-  // --- Recentrage au redimensionnement ---
+// --- Recentrage au redimensionnement ---
   window.addEventListener("resize", () => {
     centerOn(currentTarget, currentZoom);
   });
@@ -201,4 +201,26 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+});
+
+/* --------- MENU BURGER --------- */
+document.addEventListener("DOMContentLoaded", () => {
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("burger-menu");
+
+    burger.addEventListener("click", () => {
+        menu.classList.toggle("open");
+    });
+
+    // fermer quand on clique sur un lien
+    document.querySelectorAll("#burger-menu a").forEach(link => {
+        link.addEventListener("click", () => menu.classList.remove("open"));
+    });
+
+    // fermer en cliquant hors menu
+    document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target) && !burger.contains(e.target)) {
+            menu.classList.remove("open");
+        }
+    });
 });

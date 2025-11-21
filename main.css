@@ -40,10 +40,6 @@ body {
 #viewport {
     width: 100%;
     height: 100%;
-    /* background-color: #f1f1f0;
-    background-image: radial-gradient(rgba(0, 0, 0, 0.119) 0.5px, transparent 0); */
-    /* background-size: 15px 15px; */
-    /* background-position: -5px -5px; */
     background-image: url("img/papiers/froisse.jpg");
     background-repeat: no-repeat;
     background-size: cover;
@@ -72,6 +68,8 @@ body {
     z-index: 1000;
     pointer-events: none;
 }
+
+
 nav{
     position: relative;
     height: 60px;
@@ -94,6 +92,76 @@ nav{
     background: linear-gradient(to top, #2a2a2a 0%, #000000 100%);
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
     pointer-events: auto;
+}
+@media screen and (max-width: 500px) {
+    #cadre {
+        flex-direction: column-reverse;
+        justify-content: start;
+    }
+
+    #footer{
+        position: initial;
+        justify-content: space-between;
+    }
+    #footer>div{
+        margin-left: 10%;
+        font-size: 1.6em;
+    }
+
+    #cadre>nav{
+        display: none;
+    }
+
+    #info {
+        display: none;
+    }
+
+    #burger {
+        display: block;
+    }
+}
+/* icône burger */
+#burger {
+    display: none;
+    margin-right: 5vw;
+    cursor: pointer;
+}
+#burger svg {
+    width: 35px;
+    height: 35px;
+    color: white;
+    transition: color 0.2s ease;
+}
+#burger:hover svg {
+    color: rgb(78,119,125);
+}
+
+/* menu slide */
+#burger-menu {
+    position: fixed;
+    top: 0;
+    right: -250px; /* caché */
+    width: 250px;
+    height: 100vh;
+    background: #000000e9;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 25px;
+    transition: right 0.4s ease;
+    z-index: 2000;
+}
+
+#burger-menu a {
+    color: white;
+    font-size: 1.3em;
+    text-decoration: none;
+    font-family: 'Courier New';
+}
+
+/* Ouverture */
+#burger-menu.open {
+    right: 0;
 }
 
 /* Style pour les liens masqués */
@@ -177,10 +245,6 @@ main{
 
     }
 
-    h1{
-        margin: 0;
-        font-size: clamp(4px, 4vw, 30px);
-    }
     h2{
         font-family: 'Pencilant';
         font-size: clamp(10px, 1.2vw, 30px);
@@ -213,9 +277,12 @@ main{
     }
     #home h1{
         font-family: 'Croquis';
+        margin: 0;
+        font-size: clamp(2px, 3vw, 35px);
     }
 
     #titre-portfolio, #titre-profil, #titre-competences, #titre-parcours{
+        z-index: 100;
         position: absolute;
         top: 50%;
         left: 50%;
@@ -272,7 +339,7 @@ main{
         }
     }
     #portfolio.active{
-        animation: slideSectionTopLeft 2.5s ease forwards;
+        animation: slideSectionTopLeft 3s ease forwards;
         pointer-events:auto;
     }
     #cartes-projet {
@@ -459,7 +526,7 @@ main{
         }
     }
     #profil.active{
-        animation: slideSectionTopRight 2.5s ease forwards;
+        animation: slideSectionTopRight 3s ease forwards;
         pointer-events: auto;
     }
 
@@ -555,7 +622,7 @@ main{
         }
     }
     #parcours.active{
-        animation: slideSectionBottomLeft 2.5s ease forwards;
+        animation: slideSectionBottomLeft 3s ease forwards;
         pointer-events: auto;
     }
     #parcours{
@@ -716,7 +783,7 @@ main{
         }
     }
     #competences.active{
-        animation: slideSectionBottomRight 2.5s ease forwards;
+        animation: slideSectionBottomRight 3s ease forwards;
     }
     #competences .contenuSection1{
         width: 0; 
