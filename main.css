@@ -565,6 +565,9 @@ main{
             0.5px 0.5px 2px rgba(0,0,0,0.3), 
             inset 0.5px 0.2px 2px rgba(255, 255, 255, 0.581);
     }
+    #profil img{
+        height: 12vh;
+    }
     #aboutMe {
         margin-top: 4vh;
         font-family: 'Caveat';
